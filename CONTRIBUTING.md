@@ -1,6 +1,6 @@
 # Contributing to random-reads
 
-Thanks for helping out! New languages are the most useful thing you can add
+Thanks for helping out! New languages are the most useful thing you can add.
 
 - **Found a mistake?** [Open an issue](https://github.com/wordbank-project/random-reads/issues/new), or fix it in a pull request.
 - **Adding a language?** Open an issue first, so two people don't work on the same one.
