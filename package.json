@@ -1,0 +1,49 @@
+{
+  "name": "random-reads",
+  "version": "1.0.0",
+  "description": "Random words, sentences and books for readers, in English, Dutch and French",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jens Rottiers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wordbank-project/random-reads.git"
+  },
+  "keywords": [
+    "random",
+    "words",
+    "sentences",
+    "books",
+    "english",
+    "dutch",
+    "french"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "test": "tsx --test tests/index.test.ts",
+    "typecheck": "tsc",
+    "check-words": "tsx scripts/check-words.ts",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
