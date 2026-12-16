@@ -38,19 +38,8 @@ SUPPORTED_LANGUAGES;
 
 ## Add words or a language
 
-The content is in `src/content/`, one file per language. For a new language, add a file there,
-add it to `CONTENT` in `src/index.ts`, and add its code to the first test.
-
-```bash
-npm install
-npm test              # checks the functions and the content
-npm run lint
-npm run typecheck
-npm run check-words   # looks every word up in the Word Bank dictionary
-```
-
-`check-words` uses `https://dict.wordbankapp.com`. Set `DICT_API_URL` to use another
-[WiktAPI](https://github.com/wordbank-project/wiktapi.dev) server.
+New languages are welcome. [CONTRIBUTING.md](https://github.com/wordbank-project/random-reads/blob/main/CONTRIBUTING.md)
+explains how to add one, step by step.
 
 ## License
 

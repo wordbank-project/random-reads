@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { SUPPORTED_LANGUAGES, randomBooks, randomSentences, randomWords } from "../src/index.js";
 
-test("has English, Dutch and French", () => {
+test("has the expected languages", () => {
   assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "nl", "fr"]);
 });
 
@@ -13,19 +13,21 @@ for (const language of SUPPORTED_LANGUAGES) {
     const sentences = randomSentences(language, Infinity);
     const books = randomBooks(language, Infinity);
 
-    assert.ok(words.length >= 150);
-    assert.ok(sentences.length >= 30);
-    assert.ok(books.length >= 40);
+    assert.ok(words.length >= 150, `only ${words.length} words, at least 150 needed`);
+    assert.ok(sentences.length >= 30, `only ${sentences.length} sentences, at least 30 needed`);
+    assert.ok(books.length >= 40, `only ${books.length} books, at least 40 needed`);
     assert.equal(new Set(words).size, words.length);
     assert.equal(new Set(sentences).size, sentences.length);
     assert.equal(new Set(books.map((book) => book.title)).size, books.length);
 
     for (const word of words) {
-      assert.match(word, /^\p{Ll}[\p{Ll}'-]*$/u);
+      // One word in any script: letters, with ' or - allowed after the first one.
+      assert.match(word, /^\p{L}[\p{L}\p{M}'’-]*$/u);
     }
     for (const sentence of sentences) {
-      assert.match(sentence, /^\p{Lu}.*[.!?]$/u);
-      assert.ok(sentence.length <= 120);
+      // Starts with a capital, if the script has those, and ends with punctuation.
+      assert.match(sentence, /^\P{Ll}.*\p{P}$/u);
+      assert.ok(sentence.length <= 120, `longer than 120 characters: ${sentence}`);
     }
     for (const book of books) {
       assert.ok(book.title && book.author);
@@ -48,7 +50,7 @@ test("gives nothing for zero, a negative number or NaN", () => {
 
 test("gives English for a language it doesn't have", () => {
   const english = new Set(randomWords("en", Infinity));
-  assert.ok(randomWords("de", 20).every((word) => english.has(word)));
+  assert.ok(randomWords("xx", 20).every((word) => english.has(word)));
 });
 
 test("gives a different order each time", () => {

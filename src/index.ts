@@ -30,7 +30,7 @@ function lookUpContentFor(language: string): Content {
  *
  * @param language - The ISO 639 language code. Languages the package doesn't have give English.
  * @param count - How many words to pick.
- * @returns The words in lowercase, without duplicates.
+ * @returns The words, without duplicates. In lowercase, except where the language uses a capital.
  *
  * @example
  * ```ts
