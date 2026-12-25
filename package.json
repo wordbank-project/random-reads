@@ -1,7 +1,7 @@
 {
   "name": "random-reads",
-  "version": "1.0.0",
-  "description": "Random words, sentences and books for readers, in English, Dutch and French",
+  "version": "1.1.0",
+  "description": "Random words, sentences and books for readers, in English, Dutch, French and Greek",
   "type": "module",
   "license": "MIT",
   "author": "Jens Rottiers",
@@ -16,7 +16,8 @@
     "books",
     "english",
     "dutch",
-    "french"
+    "french",
+    "greek"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

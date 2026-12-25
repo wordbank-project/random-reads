@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { SUPPORTED_LANGUAGES, randomBooks, randomSentences, randomWords } from "../src/index.js";
 
 test("has the expected languages", () => {
-  assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "nl", "fr"]);
+  assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "nl", "fr", "el"]);
 });
 
 for (const language of SUPPORTED_LANGUAGES) {

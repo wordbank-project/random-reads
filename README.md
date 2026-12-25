@@ -1,6 +1,6 @@
 # random-reads
 
-Random words, sentences and well-known books for readers, in English, Dutch and French.
+Random words, sentences and well-known books for readers, in English, Dutch, French and Greek.
 Use them as example text, placeholders or a word of the day.
 
 No dependencies, works offline, and includes TypeScript types. Made for
@@ -29,7 +29,7 @@ randomBooks("en", 1);
 // e.g. [{ title: "Jane Eyre", author: "Charlotte Brontë", year: "1847" }]
 
 SUPPORTED_LANGUAGES;
-// ["en", "nl", "fr"]
+// ["en", "nl", "fr", "el"]
 ```
 
 - Every call gives a new random pick, without duplicates.

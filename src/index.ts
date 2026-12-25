@@ -1,4 +1,5 @@
 import { en } from "./content/en.js";
+import { el } from "./content/el.js";
 import { fr } from "./content/fr.js";
 import { nl } from "./content/nl.js";
 import { pick } from "./pick.js";
@@ -10,6 +11,7 @@ const CONTENT = new Map<string, Content>([
   ["en", en],
   ["nl", nl],
   ["fr", fr],
+  ["el", el],
 ]);
 
 /** The codes of the languages this package has. */
