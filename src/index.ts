@@ -2,7 +2,9 @@ import { en } from "./content/en.js";
 import { el } from "./content/el.js";
 import { fr } from "./content/fr.js";
 import { nl } from "./content/nl.js";
+
 import { pick } from "./pick.js";
+
 import type { Book, Content } from "./types.js";
 
 export type { Book } from "./types.js";
