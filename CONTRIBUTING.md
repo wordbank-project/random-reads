@@ -3,7 +3,7 @@
 Thanks for helping out! New languages are the most useful thing you can add.
 
 - **Found a mistake?** [Open an issue](https://github.com/wordbank-project/random-reads/issues/new), or fix it in a pull request.
-- **Adding a language?** Open an issue first, so two people don't work on the same one.
+- **Adding a language?** Check the [open issues](https://github.com/wordbank-project/random-reads/issues) to see if someone is already working on it. If not, [open one](https://github.com/wordbank-project/random-reads/issues/new?title=Add%20%5Blanguage%5D) with the name of the language, and you can start right away.
 
 ## Setup
 
@@ -69,8 +69,6 @@ const CONTENT = new Map<string, Content>([
 ]);
 ```
 
-The import ends in `.js`, although the file is `.ts`. That's correct.
-
 ### 3. Update the test and the texts
 
 - `tests/index.test.ts`: add `"de"` to the end of the list in the first test.
@@ -105,7 +103,7 @@ Edit its file in `src/content/` and follow the same rules. Then run the checks f
 
 1. Commit with a [Conventional Commits](https://www.conventionalcommits.org) message, such as `feat: add German` or `fix(nl): correct a book year`.
 2. Push your branch, for example `feat/add-german` or `fix/nl-book-year`, and open a pull request to `main`.
-3. Tell us if you're a native speaker or still learning, and list any words the dictionary doesn't know.
+3. In the description, tell us how well you know the language. Any level is welcome! Also list the words you kept that `check-words` couldn't find.
 
 After it's merged, we publish a new version on npm. [Word Bank](https://github.com/wordbank-project/word-bank) uses the new language once the app updates to that version.
 
