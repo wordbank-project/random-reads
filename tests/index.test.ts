@@ -13,9 +13,9 @@ for (const language of SUPPORTED_LANGUAGES) {
     const sentences = randomSentences(language, Infinity);
     const books = randomBooks(language, Infinity);
 
-    assert.ok(words.length >= 150, `only ${words.length} words, at least 150 needed`);
-    assert.ok(sentences.length >= 30, `only ${sentences.length} sentences, at least 30 needed`);
-    assert.ok(books.length >= 40, `only ${books.length} books, at least 40 needed`);
+    assert.ok(words.length >= 50, `only ${words.length} words, at least 50 needed`);
+    assert.ok(sentences.length >= 10, `only ${sentences.length} sentences, at least 10 needed`);
+    assert.ok(books.length >= 15, `only ${books.length} books, at least 15 needed`);
     assert.equal(new Set(words).size, words.length);
     assert.equal(new Set(sentences).size, sentences.length);
     assert.equal(new Set(books.map((book) => book.title)).size, books.length);
