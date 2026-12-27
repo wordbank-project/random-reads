@@ -11,7 +11,7 @@ export const fr: Content = {
     "amitié",
     "apaiser",
     "ardeur",
-    "assidu",
+    "assouvir",
     "aube",
     "audace",
     "audacieux",
