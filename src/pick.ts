@@ -7,12 +7,12 @@
  * length of the list, none when it is zero or lower.
  */
 export function pick<T>(items: readonly T[], count: number): T[] {
-  const copy = [...items];
-  const amount = Math.max(0, Math.min(Math.floor(count) || 0, copy.length));
-  // Swap a random remaining item to the front, once for every item we need.
-  for (let i = 0; i < amount; i++) {
-    const j = i + Math.floor(Math.random() * (copy.length - i));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy.slice(0, amount);
+    const copy = [...items];
+    const amount = Math.max(0, Math.min(Math.floor(count) || 0, copy.length));
+    // Swap a random remaining item to the front, once for every item we need.
+    for (let i = 0; i < amount; i++) {
+        const j = i + Math.floor(Math.random() * (copy.length - i));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, amount);
 }

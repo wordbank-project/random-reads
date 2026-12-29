@@ -10,10 +10,10 @@ import type { Book, Content } from "./types.js";
 export type { Book } from "./types.js";
 
 const CONTENT = new Map<string, Content>([
-  ["en", en],
-  ["nl", nl],
-  ["fr", fr],
-  ["el", el],
+    ["en", en],
+    ["nl", nl],
+    ["fr", fr],
+    ["el", el],
 ]);
 
 /** The codes of the languages this package has. */
@@ -26,7 +26,7 @@ export const SUPPORTED_LANGUAGES: string[] = [...CONTENT.keys()];
  * @returns The content in that language, or in English when the package doesn't have it.
  */
 function lookUpContentFor(language: string): Content {
-  return CONTENT.get(language) ?? en;
+    return CONTENT.get(language) ?? en;
 }
 
 /**
@@ -42,7 +42,7 @@ function lookUpContentFor(language: string): Content {
  * ```
  */
 export function randomWords(language: string, count: number): string[] {
-  return pick(lookUpContentFor(language).words, count);
+    return pick(lookUpContentFor(language).words, count);
 }
 
 /**
@@ -53,7 +53,7 @@ export function randomWords(language: string, count: number): string[] {
  * @returns The sentences, without duplicates.
  */
 export function randomSentences(language: string, count: number): string[] {
-  return pick(lookUpContentFor(language).sentences, count);
+    return pick(lookUpContentFor(language).sentences, count);
 }
 
 /**
@@ -64,5 +64,5 @@ export function randomSentences(language: string, count: number): string[] {
  * @returns The books as new objects, without duplicates.
  */
 export function randomBooks(language: string, count: number): Book[] {
-  return pick(lookUpContentFor(language).books, count).map((book) => ({ ...book }));
+    return pick(lookUpContentFor(language).books, count).map((book) => ({ ...book }));
 }
