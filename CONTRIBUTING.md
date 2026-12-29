@@ -26,16 +26,16 @@ import type { Content } from "../types.js";
 
 /** The German words, sentences and books. */
 export const de: Content = {
-  words: [
-    "flüstern",
-    "Sehnsucht",
-  ],
-  sentences: [
-    "Der Regen erzählte dem Fenster eine Geschichte.",
-  ],
-  books: [
-    { title: "Der Prozess", author: "Franz Kafka", year: "1925" },
-  ],
+    words: [
+        "flüstern",
+        "Sehnsucht",
+    ],
+    sentences: [
+        "Der Regen erzählte dem Fenster eine Geschichte.",
+    ],
+    books: [
+        { title: "Der Prozess", author: "Franz Kafka", year: "1925" },
+    ],
 };
 ```
 
@@ -62,10 +62,10 @@ In `src/index.ts`, import the file and add it to the end of `CONTENT`:
 import { de } from "./content/de.js";
 
 const CONTENT = new Map<string, Content>([
-  ["en", en],
-  ["nl", nl],
-  ["fr", fr],
-  ["de", de],
+    ["en", en],
+    ["nl", nl],
+    ["fr", fr],
+    ["de", de],
 ]);
 ```
 
@@ -78,10 +78,11 @@ const CONTENT = new Map<string, Content>([
 ### 4. Check your work
 
 ```bash
-npm test
-npm run lint
-npm run typecheck
+npm run format
+npm run verify
 ```
+
+`verify` checks the formatting, lint and types, and runs the tests.
 
 Then run this script. It looks up all the words in an online dictionary and lists the ones it can't find, which helps you spot typos.
 
@@ -110,7 +111,7 @@ After it's merged, we publish a new version on npm. [Word Bank](https://github.c
 ## Changing the code
 
 - The package has no dependencies and also runs in browsers and React Native, so don't use Node.js features in `src/`, e.g. `fs`, `path` or `process.env`.
-- Add a [TSDoc](https://tsdoc.org/) comment to functions, and use braces around every `if`, `for` and `while` body.
+- Add a [TSDoc](https://tsdoc.org/) comment to exported functions, with `@param` and `@returns` in `src/`. Use braces around every `if`, `for` and `while` body.
 - If you change what a function does, update the tests and `README.md`.
 
 ## License

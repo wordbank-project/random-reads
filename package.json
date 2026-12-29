@@ -34,6 +34,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint .",
+    "format": "prettier --write src scripts tests eslint.config.js",
+    "format:check": "prettier --check src scripts tests eslint.config.js",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test",
     "test": "tsx --test tests/index.test.ts",
     "typecheck": "tsc",
     "check-words": "tsx scripts/check-words.ts",
@@ -42,7 +45,8 @@
   "devDependencies": {
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
-    "eslint-plugin-tsdoc": "^0.5.4",
+    "eslint-plugin-jsdoc": "^65.10.4",
+    "prettier": "3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0"
